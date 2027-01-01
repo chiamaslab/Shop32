@@ -1,0 +1,6 @@
+Command,Nominal Hz,Period us,Assumed timing threshold us,Predicted duty percent,Predicted count before rounding,Nearest count of 4096
+arm d1,1000,1000.0,437.5,43.75,1792.0,1792
+arm d2,2000,500.0,437.5,87.5,3584.0,3584
+arm p5,1017.2526,983.04,437.5,44.5048,1822.91667,1823
+arm p4,1220.70312,819.2,437.5,53.4058,2187.5,2188
+arm p3,1525.87891,655.36,437.5,66.7572,2734.375,2734

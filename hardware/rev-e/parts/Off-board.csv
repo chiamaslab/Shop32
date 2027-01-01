@@ -1,0 +1,18 @@
+Build,Qty to source,Item,Selection,Assembly check,Reference
+Primary,1,Wired and Wi-Fi host,Waveshare ESP32-S3-POE-ETH-M (34884) or S3-ETH with matched 802.3af module and downward headers,"Verify power path, header orientation, antenna, fit and load. No camera.",https://docs.waveshare.com/ESP32-S3-ETH
+Both,2,PWM board,Lonely Binary PCA9685 USB-C v1.0 geometry,"Check 64 x 32 mm outline, header locations, 220 ohm signal resistors, 10k I2C and OE bias. A0 on B only.",https://github.com/Lonely-Binary/cad/releases/download/pca9685-v1.0/pca9685-v1.0-mechanical.pdf
+Both,8,M3 round insulating spacers,"15 mm length, OD 6 mm maximum",Between carrier and component face of PWM module. Check seat at each hole.,../README.md
+Both,8 each,"M3 nylon screws, washers and nuts",Through M3 x 25 mm nominal with OD ~7 mm insulating washer against exposed module back,For unthreaded spacers. Check screw length with washer and nut. Keep underside clear of adapter and clip hardware.,../README.md
+Stock,1,Ribbon cable,"Pololu 4572, 3 inch female-female, 10 conductors pre-crimped",Separate lengthwise into two intact 5-wire ribbons. No cutting or crimping.,https://www.pololu.com/product/4572
+Stock,1 pack,Four unkeyed housings,"Pololu 1904, 1x5 2.54 mm, pack of 10",Mark GND end on each. Check fit and continuity before power.,https://www.pololu.com/product/1904
+Reworked,2,Replacement male vertical 1x5 headers,Samtec TSW-105-07-T-S candidate only,Confirm tail fit in module plated holes before removal. GND through OE only. Leave V+ hole empty.,https://www.samtec.com/products/tsw-105-07-t-s
+Optional,1,5 V DC source at X9,"Mean Well MDR-20-5, 5 V 3 A",X9 alone. No PoE or USB. Place mains in a separate suitable cabinet. Validate both hosts before trimming.,https://www.meanwell.com/Upload/PDF/MDR-20/MDR-20-SPEC.PDF
+Both,1,Ethernet patch lead,Choose after checking cable route,Allow strain relief above the S3 and below the P4. Use compatible PoE hardware only.,../../../docs/J11-fit-check.pdf
+Both,7,Dedicated 4-pair control runs for 28 fixtures,Verify cable and circuit classification for installation,One pair per light. Optional 8th run. No Ethernet on these wires.,Channels.csv
+Both,1 set,"Box, backpanel, rail, DIN plate and supports","QILIPSU QL-413118PTH with supplied panel, Winford DINR135-025 and DINP05-8060A-1",Mechanical concept only. Check port clearance before choosing the panel layout.,../../../docs/J11-fit-check.pdf
+Test only,1 or more,Alternative for R1,"Yageo RC0805FR-07820RL, 820 ohms 1% 0805",Test in place of 110 ohms. Populate the winner only after cable tests.,../../../bench/README.md
+Alternate,1 instead,Narrow P4 host,Waveshare ESP32-P4-POE-ETH 32088,Wired only. Verify chip revision. Excludes P4-NANO and WIFI6.,https://docs.waveshare.com/ESP32-P4-ETH
+Optional,1,OLED module,MakerFocus 0.96 SSD1306 128x64 GND-first revision 27 x 27 mm,"Verify address 0x3C, 3V3 power and pullups, GND VCC SCL SDA, 2.54 mm, header offset and height. Brace with insulating support.",https://www.makerfocus.com/products/4pcs-i2c-oled-0-96-inch-display-module-with-du-pont-wire-40-pin-for-arduino-uno-r3-stm
+Both,2 (3 for powered J14),Shunts,"2.54 mm insulated shunts for 0.64 mm posts, rated for input current",JP3 1-2 for host PoE or USB. JP3 2-3 for X9 plus JP1 for J11. Add JP2 only to power J14 with J11 empty.,../README.md
+Alternate,1 set,J14 harness,XHP-6 with six matching crimp terminals for selected wire (e.g. SXH-001T-P0.6 for 22–28 AWG),Short harness. Do not attach with J11 in use. Verify pin 1.,https://www.jst-mfg.com/product/pdf/eng/eXH.pdf
+Primary,1 port,PoE switch or injector,IEEE 802.3af source compatible with host kit,No passive injection. No X9 feed or USB with PoE.,https://docs.waveshare.com/ESP32-S3-ETH

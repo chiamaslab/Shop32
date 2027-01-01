@@ -1,0 +1,8 @@
+(footprint "Spacer_M3_OD6" (version 20250108)(generator "pcbnew")(layer "F.Cu")
+ (descr "PCA insulating spacer, 14 mm long, 6 mm MAX OD, 3.2 mm clearance")
+ (property "Reference" "REF**" (at 0 -4 0)(layer "F.SilkS")(effects(font(size 1 1)(thickness 0.15))))
+ (property "Value" "M3 mounting" (at 0 4 0)(layer "F.Fab")(effects(font(size 1 1)(thickness 0.15))))
+ (attr exclude_from_pos_files exclude_from_bom)
+ (fp_circle (center 0 0)(end 3 0)(stroke(width 0.1)(type default))(fill no)(layer "F.Fab"))
+ (fp_circle (center 0 0)(end 3.15 0)(stroke(width 0.05)(type default))(fill no)(layer "F.CrtYd"))
+ (pad "" np_thru_hole circle(at 0 0)(size 3.2 3.2)(drill 3.2)(layers "*.Cu" "*.Mask")))

@@ -29,6 +29,10 @@ Each light has its own pair of wires all the way back to the board. The returns 
 
 ## Bench log
 
+[**Test 2 · Optocoupler output at 1,221 Hz**](docs/tests/02-optocoupler/) &nbsp; · &nbsp; 2 January 2027
+
+With short leads, a 50% command produced a 376.1 µs high pulse at the optocoupler output. That’s 35.8 µs shorter than the 411.9 µs measured on GPIO4. A 10 V supply and 100 kΩ resistor stood in for the fixture.
+
 [**Test 1 · Three oscilloscope captures**](docs/tests/01-gpio4/) &nbsp; · &nbsp; 2 January 2027
 
 With my four-channel ShopFour rig driving the optocoupler inputs, I measured GPIO4 at 1,000, 1,221 and 2,000 Hz. Each frequency was within 0.1 Hz of its target. The 50% command measured about 50.29% duty. The fixtures were disconnected.
@@ -39,7 +43,7 @@ With my four-channel ShopFour rig driving the optocoupler inputs, I measured GPI
 
 In an earlier fixture trial at 1 kHz, one light started from off at **42%** and stayed lit down to **38%**. After calibration, the first slider step commanded 43.75% duty. I want to know how much time the optocoupler takes to release, how much the cable adds and what the driver does with the remaining pulse.
 
-The [bench experiment](bench/README.md) starts with a spare ESP32-S3, one optocoupler and an isolated 9 V battery load. It compares 1 and 2 kHz directly on the ESP32, then repeats the sweep with the actual PCA9685 at frequencies it supports. I’ll compare a short cable with a 75 ft test pair. The [timing predictions](bench/Predictions.csv) model the calibrated first slider step as a hypothetical pulse length. The [measurement sheet](bench/Measurements.csv) is still blank.
+The separate [PCA9685 experiment](bench/README.md) starts with a spare ESP32-S3, one optocoupler and an isolated 9 V battery load. It compares 1 and 2 kHz directly on the ESP32, then repeats the sweep with the actual PCA9685 at frequencies it supports. The [timing predictions](bench/Predictions.csv) model the calibrated first slider step as a hypothetical pulse length. The [measurement sheet](bench/Measurements.csv) is still blank.
 
 [**Printable wiring card**](bench/Wiring-card.pdf) · [Parts for one channel](bench/parts.md) · [Test sketch](bench/Shop32PulseTest/Shop32PulseTest.ino) · [Simulation](bench/Simulation/)
 

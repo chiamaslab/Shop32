@@ -27,11 +27,19 @@ Each light has its own pair of wires all the way back to the board. The returns 
 | Onboard 3.3 V supply | Takes the load of the optocouplers and PWM modules off the ESP32 board’s regulator. A 5 V screw input provides a manually selected alternative to host power. |
 | Local controls | A push button wakes the optional OLED to show the IP address. A mechanical switch opens both optocoupler LED feeds to request full brightness. |
 
+## Bench log
+
+[**Test 1 · Three oscilloscope captures**](docs/tests/01-gpio4/) &nbsp; · &nbsp; 2 January 2027
+
+With my four-channel ShopFour rig driving the optocoupler inputs, I measured GPIO4 at 1,000, 1,221 and 2,000 Hz. Each frequency was within 0.1 Hz of its target. The 50% command measured about 50.29% duty. The fixtures were disconnected.
+
+[![Rigol CH1 capture of the ShopFour GPIO4 signal at 1221 Hz](docs/tests/01-gpio4/gpio4-1221Hz.png)](docs/tests/01-gpio4/)
+
 ## Why I’m testing one channel first
 
-In an early trial the light first came on around **44%**. At 1 kHz, that’s about 438 microseconds. I want to know how much of that time the optocoupler takes to release, how much the cable adds and what the driver does with the remaining pulse.
+In an earlier fixture trial at 1 kHz, one light started from off at **42%** and stayed lit down to **38%**. After calibration, the first slider step commanded 43.75% duty. I want to know how much time the optocoupler takes to release, how much the cable adds and what the driver does with the remaining pulse.
 
-The [bench experiment](bench/README.md) starts with a spare ESP32-S3, one optocoupler and an isolated 9 V battery load. It compares 1 and 2 kHz directly on the ESP32, then repeats the sweep with the actual PCA9685 at frequencies it supports. A short cable and a roughly 60 ft run will help separate the effects. The [timing predictions](bench/Predictions.csv) are estimates. The [measurement sheet](bench/Measurements.csv) is still blank.
+The [bench experiment](bench/README.md) starts with a spare ESP32-S3, one optocoupler and an isolated 9 V battery load. It compares 1 and 2 kHz directly on the ESP32, then repeats the sweep with the actual PCA9685 at frequencies it supports. I’ll compare a short cable with a 75 ft test pair. The [timing predictions](bench/Predictions.csv) model the calibrated first slider step as a hypothetical pulse length. The [measurement sheet](bench/Measurements.csv) is still blank.
 
 [**Printable wiring card**](bench/Wiring-card.pdf) · [Parts for one channel](bench/parts.md) · [Test sketch](bench/Shop32PulseTest/Shop32PulseTest.ino) · [Simulation](bench/Simulation/)
 

@@ -1,0 +1,4 @@
+requested_Hz,command_pct,measured_Hz,positive_width_us,duty_pct,median_low_V,median_high_V,complete_high_pulses,samples,samples_per_second
+1000,50,1000.04,502.9,50.29,0.26,3.30,12,120000,10000000
+1221,50,1221.05,411.9,50.29,0.26,3.30,14,120000,10000000
+2000,50,2000.07,251.4,50.28,0.26,3.30,24,120000,10000000

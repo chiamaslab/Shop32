@@ -1,0 +1,5 @@
+measured_ohms,pair,cable_ft,command_percent,requested_Hz,off_V,full_V,midpoint_V,peak_V,high_us,rise_10_90_us,raw_min_V,raw_max_V,complete_pulses,complete_rises,samples,sample_rate_Hz
+99500,short,,80,1221,0.10,9.95,5.025,9.32,456.5,486.1,0.10,9.32,14,14,120000,10000000
+99500,short,,50,1221,0.10,9.95,5.025,8.17,213.6,,0.10,8.17,15,0,120000,10000000
+99500,long,47,80,1221,0.10,9.95,5.025,8.79,408.1,,0.10,8.79,14,0,120000,10000000
+99500,long,47,50,1221,0.10,9.95,5.025,7.22,165.4,,0.10,7.22,15,0,120000,10000000

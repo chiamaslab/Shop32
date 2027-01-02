@@ -1,64 +1,81 @@
-# Test 2 · Optocoupler output at 1,221 Hz
+# Test 2 · How much pulse width does the cable cost?
 
-**2 January 2027** · At a 50% command, adding 47 ft of Cat6 shortened the time above 5.13 V from 376.1 µs to 370.2 µs. No fixture was connected.
+**2 January 2027** · With the measured 99.5 kΩ pull-up and a 50% command, 47 ft of Cat6 reduced the time at or above 5.025 V from 213.6 to 165.4 µs. The test used the ShopFour optocoupler rig at 1,221 Hz. No fixture was connected.
 
-> **Load correction** · I originally labeled the short-lead captures 100 kΩ. The resistor measured **9.933 kΩ** out of circuit. Both runs used that same part. These traces show the response at approximately 1 mA of available pull-up current. The planned fixture model supplies only about 100 µA.
+[Shop32](../../../README.md) · [Test 1 on GPIO4](../01-gpio4/) · [99.5 kΩ measurements](target/measurements.csv) · [9.933 kΩ measurements](measurements.csv)
 
-[Back to Shop32](../../../README.md) · [Test 1 on GPIO4](../01-gpio4/) · [Measurement CSV](measurements.csv)
+## Measured 99.5 kΩ load
 
-## What changed at the collector
+| Wiring | Command | Peak | At or above 5.025 V | 10–90% rise | Complete pulses |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Short leads](target/short-pwm-80.png) | 80% | 9.32 V | 456.5 µs | 486.1 µs | 14 |
+| [Short leads](target/short-pwm-50.png) | 50% | 8.17 V | 213.6 µs | Not reached | 15 |
+| [47 ft Cat6](target/long-pwm-80.png) | 80% | 8.79 V | 408.1 µs | Not reached | 14 |
+| [47 ft Cat6](target/long-pwm-50.png) | 50% | 7.22 V | 165.4 µs | Not reached | 15 |
 
-| Wiring | Command | Peak | Time above 5.13 V | 10–90% rise | Complete pulses |
+The long pair shortened the time at or above midpoint by **48.2 µs at 50%** and **48.4 µs at 80%**. The threshold is halfway between the short-lead OFF and 100% voltages. The DC readings were 0.10 V and 9.95 V at both lengths.
+
+![Comparison of both cable lengths at 50% and 80% with a 99.5 kΩ load](target/pulse-comparison.png)
+
+Each curve shows the median of complete cycles aligned at their falling midpoint. The lower panels enlarge the shaded regions. Dots mark the rising midpoint crossings. The [GPIO4 baseline](../01-gpio4/) was recorded separately, so we can compare widths but cannot isolate the propagation delay.
+
+On the 47 ft pair, the output peaked at **7.22 V at 50%** and **8.79 V at 80%**. Neither reached the 90% level of 8.96 V. The 10–90% rise time is therefore undefined for these pulses. A blank rise-time field in the CSV means the waveform never reached that level.
+
+## What it means for the next board
+
+At a 50% command the GPIO4 pulse measured 411.9 µs. By the time we measured the collector on short leads, the pulse was already about **198 µs narrower**. The 47 ft pair added about **48 µs** of narrowing. Testing the output circuit on short leads is worth doing even for nearby fixtures.
+
+The 10 V supply can deliver about 101 µA through 99.5 kΩ with the collector near zero. That current falls as the voltage rises. An actual driver may charge the pair differently, and we don’t yet know its switching threshold. The midpoint is a comparison threshold we chose. It cannot predict brightness or explain the earlier 42% start point by itself.
+
+The next test compares the lowest reliable start and hold settings of one real fixture with both cable lengths. We still need a separate run with the PCA9685 and the proposed optical components. **Rev E remains on hold.**
+
+> **Before any fixture test**, turn off the bench output, unplug USB and remove the supply leads, resistor, probe tip and ground clip. Never connect a grounded probe to a powered fixture’s DIM pair. [Rigol grounding guidance](https://supportbr.rigol.com/Public/Uploads/uploadfile/files/ftp/DS/%E6%89%8B%E5%86%8C/DS1000Z/EN/DS1000Z_UserGuide_EN.pdf#page=4)
+
+## Rigol captures with 99.5 kΩ
+
+### 50% command
+
+| Short leads | 47 ft Cat6 |
+| --- | --- |
+| [![Short leads, 50%](target/short-pwm-50.png)](target/short-pwm-50.png) | [![47 ft of Cat6, 50%](target/long-pwm-50.png)](target/long-pwm-50.png) |
+
+### 80% command
+
+| Short leads | 47 ft Cat6 |
+| --- | --- |
+| [![Short leads, 80%](target/short-pwm-80.png)](target/short-pwm-80.png) | [![47 ft of Cat6, 80%](target/long-pwm-80.png)](target/long-pwm-80.png) |
+
+## Earlier trial with 9.933 kΩ
+
+**Correction** · I originally labeled the first captures 100 kΩ. The same part was used on short leads and the 47 ft cable. It measured 9.933 kΩ off the circuit. This made about 1 mA available when pulled low, roughly ten times our intended current. I retained these traces because they show how the pull-up changes the result.
+
+| Wiring | Command | Peak | At or above 5.13 V | 10–90% rise | Complete pulses |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Short leads](short-pwm-80.png) | 80% | 10.05 V | 619.3 µs | 54.2 µs | 14 |
 | [Short leads](short-pwm-50.png) | 50% | 10.05 V | 376.1 µs | 54.3 µs | 14 |
 | [47 ft Cat6](long-pwm-80.png) | 80% | 10.05 V | 613.4 µs | 70.6 µs | 14 |
 | [47 ft Cat6](long-pwm-50.png) | 50% | 10.05 V | 370.2 µs | 70.7 µs | 14 |
 
-I captured the GPIO4 and collector waveforms separately. The width difference includes both edges. We can’t infer an input-to-output delay from these separate records.
-
-At both settings, the long pair reduced time above the same threshold by **5.9 µs**. The 50% rise changed from 54.3 µs to 70.7 µs. These are measurements of the complete test circuit, including the probe.
-
-![Short and long pulses at both commands, aligned at the falling midpoint](pulse-comparison.png)
-
-Each plot shows the median of complete cycles aligned at the falling edge. The shaded regions are enlarged below. Dots mark the rising midpoint crossings.
-
-## Rigol captures
-
-The web copies correct invalid checksums on four Rigol PNG text fields for compatibility with strict image readers. The captured image data are unchanged.
+[Compare the 9.933 kΩ rising edges](pulse-comparison.png)
 
 ### 50% command
 
 | Short leads | 47 ft Cat6 |
 | --- | --- |
-| [![Collector at 50% on short leads](short-pwm-50.png)](short-pwm-50.png) | [![Collector at 50% through 47 ft of Cat6](long-pwm-50.png)](long-pwm-50.png) |
+| [![Short leads, 50%](short-pwm-50.png)](short-pwm-50.png) | [![47 ft of Cat6, 50%](long-pwm-50.png)](long-pwm-50.png) |
 
 ### 80% command
 
 | Short leads | 47 ft Cat6 |
 | --- | --- |
-| [![Collector at 80% on short leads](short-pwm-80.png)](short-pwm-80.png) | [![Collector at 80% through 47 ft of Cat6](long-pwm-80.png)](long-pwm-80.png) |
+| [![Short leads, 80%](short-pwm-80.png)](short-pwm-80.png) | [![47 ft of Cat6, 80%](long-pwm-80.png)](long-pwm-80.png) |
 
-## How I measured it
+## Setup and measurement
 
-I used channel 1 of the ShopFour test rig, driven by GPIO4. The controller ran Tasmota with a temporary 0–100% range, gamma and fade off. This test used the existing optocoupler and input resistor on ShopFour. The PCA9685 and the proposed Rev E components still need their own test.
-
-For this test I used independent CH2 of a Siglent SPD3303X at about 10 V in constant-voltage mode. The 9.933 kΩ resistor connected supply positive to the collector (pin 4). The emitter (pin 3) returned to supply negative. The green and white/green twisted pair ran about 47 ft one way, with the supply and resistor together at the far end. The probe stayed at the optocoupler.
-
-The only probe was the Rigol’s yellow 10× CH1, tip on the collector and ground clip on the emitter. The scope used DC coupling, 2 V/div, 500 µs/div and a rising trigger at 4 V. Each 12 ms record contained 120,000 samples at 10 MS/s. The screenshots show the center 6 ms. The table uses the downloaded records.
-
-The short-wire DC medians were **0.21 V at OFF** and **10.05 V at 100%**. Their midpoint was 5.13 V. The long-wire DC readings were the same.
-
-- Time above midpoint is the median width of complete high pulses at the fixed short-wire threshold. Rise time uses 10% and 90% of the same static swing.
-- Peak is the median of the per-pulse maxima after a five-sample median filter. Crossings use interpolation and a 1% guard band. The long 80% trace had two extra raw midpoint crossings on one edge. Filtering suppressed the extra crossings. Rechecking with an 11-sample average changed the cable comparison by less than 0.2 µs. The CSV includes the raw extremes. Voltage resolution was about 0.105 V per sample code.
-- I restored the 1,000 Hz PWM setting and 43–100% range. All four channels read OFF and the recorded scope settings matched their initial values.
-
-## What this means for the board
-
-The cable added 16.4 µs to the 10–90% rise time at each setting. A meter check explained the unexpectedly fast rise. The resistor was about one tenth of the intended value. With the output pulled near zero, the supply could deliver about 1.0 mA through the resistor. That current decreases as the collector voltage rises. The result cannot predict the effect of 47 ft of Cat6 on a real fixture.
-
-At 50%, GPIO4 was high for 411.9 µs in Test 1. With short leads the collector stayed above its midpoint for 376.1 µs, a difference of 35.8 µs. This leaves the earlier 42% fixture start threshold unexplained. A real driver could charge the pair differently, and its input threshold is unknown.
-
-Repeat with a measured 100 kΩ load before comparing the start and hold thresholds of a fixture. Rev E remains on hold.
-
-> **Before any fixture test**, turn off the bench output, unplug USB and remove the supply leads, resistor, scope probe and ground clip. Never put the grounded probe on a powered fixture’s DIM pair. [Rigol grounding guidance](https://supportbr.rigol.com/Public/Uploads/uploadfile/files/ftp/DS/%E6%89%8B%E5%86%8C/DS1000Z/EN/DS1000Z_UserGuide_EN.pdf#page=4) · [Siglent channel settings](https://siglentna.com/wp-content/uploads/dlm_uploads/2017/10/SPD3303X_QuickStart_QS0503X-E01B-1.pdf#page=20)
+- **Input** · ShopFour channel 1 on GPIO4, original optocoupler and LED resistor. Tasmota range temporarily set to 0–100%, gamma and fade off.
+- **Load** · Siglent SPD3303X CH2 in independent mode, about 10 V in CV. Supply positive through the resistor to the collector (pin 4), emitter (pin 3) to negative. For the long run I used the solid green and white/green pair of about 47 ft of Cat6. The supply and resistor stayed at the far end.
+- **Probe** · Rigol yellow CH1 only, 10×, tip on the collector and ground clip on the emitter. DC coupling, 2 V/div, 500 µs/div and a 4 V rising trigger. Each screenshot shows 6 ms. Each downloaded record spans 12 ms at 10 MS/s.
+- **Timing** · For each resistor I used the short-lead DC medians as endpoints for both lengths, with interpolated crossings at 10%, 50% and 90%. Time above midpoint and 10–90% rise are medians of complete pulses and rises. Peak is the median of pulse maxima after a five-sample median filter. The analysis uses a 1% guard band to avoid counting noise as additional pulses. The CSV includes raw extremes.
+- **Precision** · The measured midpoint of 5.025 V falls on one of the Rigol’s voltage steps, spaced about 0.105 V apart. We included samples equal to the threshold. Excluding those samples gives widths around 4 µs shorter on short leads and 6 µs shorter on the long pair. Treat the cable effect as about 48–50 µs. The scope’s automatic width readout uses its own thresholds. The tables use the same threshold across both cable lengths for each resistor.
+- **Files** · The Rigol exported invalid checksums for four PNG text fields. I corrected those checksums in the web copies for compatibility. The image data are unchanged.
+- **Restoration** · After each capture sequence I verified the original 1,000 Hz and 43–100% range, all four channels off and the recorded scope settings restored.

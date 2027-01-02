@@ -31,7 +31,9 @@ Each light has its own pair of wires all the way back to the board. The returns 
 
 [**Test 2 · Optocoupler output at 1,221 Hz**](docs/tests/02-optocoupler/) &nbsp; · &nbsp; 2 January 2027
 
-At a 50% command, adding 47 ft of Cat6 shortened the time above 5.13 V from 376.1 µs to 370.2 µs. **Load correction** · The resistor measured 9.933 kΩ. These runs used about ten times the intended pull-up current, so we cannot use them to predict actual dimming performance.
+With the measured 99.5 kΩ pull-up and a 50% command, 47 ft of Cat6 reduced the time at or above 5.025 V from 213.6 to 165.4 µs. The log includes both resistor values and the correction to the original load label. No fixture was connected.
+
+[![ShopFour output on short leads and 47 ft of Cat6](docs/tests/02-optocoupler/target/pulse-comparison.png)](docs/tests/02-optocoupler/)
 
 [**Test 1 · Three oscilloscope captures**](docs/tests/01-gpio4/) &nbsp; · &nbsp; 2 January 2027
 

@@ -122,8 +122,10 @@ public:
     return true;
   }
 
+  bool available() const { return found; }
+
   void disable() {
     active = found = false;
-    oledPower(false);  // Best effort only after RUN has been pulled low.
+    // Stop sending. The panel may retain its last image.
   }
 };

@@ -1,9 +1,9 @@
 # Rev E · Hardware review
 
 > [!CAUTION]
-> **Do not order or power this board.** This directory is a review copy. The public drawings correct port labels and replace installation-specific markings with channel numbers. The copper, holes and component locations still match the held revision. No fabrication package is released.
+> **Do not order or power this board.** This directory is a review copy. The public drawings correct port labels and replace installation-specific markings with channel numbers. The copper, holes and component locations still match the held revision. Rev E is archived. See [Rev F](../rev-f/README.md) for the pilot.
 
-[Open the schematic PDF](../../docs/Schematic.pdf) · [Top view](../../docs/top.png) · [J11 fit check](../../docs/J11-fit-check.pdf)
+[Open the schematic PDF](https://github.com/chiamaslab/Shop32/blob/fb822218ba4714ad3efcacb5afb75574231d86ac/docs/Schematic.pdf) · [Top view](https://github.com/chiamaslab/Shop32/blob/fb822218ba4714ad3efcacb5afb75574231d86ac/docs/top.png) · [J11 fit check](https://github.com/chiamaslab/Shop32/blob/fb822218ba4714ad3efcacb5afb75574231d86ac/docs/J11-fit-check.pdf)
 
 Open [Shop32.kicad_pro](Shop32.kicad_pro) in KiCad 10 with the standard libraries installed. Keep the project library tables, [local symbols](Shop32Parts.kicad_sym) and [custom footprints](Shop32DIN.pretty/) together. The assembled render includes separate models of the plug-in modules, harnesses and mounting hardware. Those models and vendor CAD downloads are outside this repository.
 
@@ -16,7 +16,7 @@ With the component side facing you and X8 through X5 along the upper edge, pin 1
 | [Waveshare S3-ETH](https://docs.waveshare.com/ESP32-S3-ETH) | RJ45 on top and USB-C underneath | Antenna |
 | [Waveshare narrow P4-ETH](https://docs.waveshare.com/ESP32-P4-ETH) | USB-C | RJ45 |
 
-The P4-NANO does not fit. Print the [fit sheets](../../docs/J11-fit-check.pdf) at actual size and measure both 100 mm bars. The S3 extends about 15 mm beyond the P4 outline at the top. Check the clearance over F1 and D33, the plug body, the latch and the antenna in an unpowered mock-up. The QR codes lead to [this project](https://github.com/chiamaslab/shop32).
+The P4-NANO does not fit. Print the [fit sheets](https://github.com/chiamaslab/Shop32/blob/fb822218ba4714ad3efcacb5afb75574231d86ac/docs/J11-fit-check.pdf) at actual size and measure both 100 mm bars. The S3 extends about 15 mm beyond the P4 outline at the top. Check the clearance over F1 and D33, the plug body, the latch and the antenna in an unpowered mock-up. The QR codes lead to [this project](https://github.com/chiamaslab/shop32).
 
 ## Power and failure modes
 

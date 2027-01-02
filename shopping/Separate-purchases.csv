@@ -1,0 +1,13 @@
+Use,Two boards,Item,Supplier URL,Notes
+Primary host,2 kits,Waveshare ESP32-S3-POE-ETH-M 34884,https://www.waveshare.com/product/esp32-s3-eth.htm,One narrow kit per board. Check the long pins project from the USB side. Choose 28771 instead for loose headers.
+Alternate host,2 instead,Waveshare ESP32-P4-POE-ETH 32088,https://www.waveshare.com/product/arduino/boards-kits/esp32-p4/esp32-p4-eth.htm,Narrow wired-only alternative to S3. The P4-NANO and P4-WIFI6 do not fit.
+Required PWM,4,Lonely Binary PCA9685 USB-C v1.0,https://lonelybinary.com/collections/adc-drivers/products/pca9685-16-channel-servo-driver-board-usb-c-power,"Two per board. Check exact header spacing, capacitor clearance and 220 Ω output resistors."
+Optional screen,1 four-pack,MakerFocus 0.96-inch SSD1306,https://www.makerfocus.com/collections/oled/products/4pcs-i2c-oled-0-96-inch-display-module-with-du-pont-wire-40-pin-for-arduino-uno-r3-stm,"Check 27 mm square, 3.3 V, 0x3C and GND, VCC, SCL, SDA in that order. Allow for a nonconductive support."
+Optional JP4,2,C&K 7101SYZQE maintained switch,https://www.digikey.com/en/products/detail/c-k/7101SYZQE/25966,Candidate for a suitable indoor panel. Use COM and one throw. Check fit and required cabinet rating first.
+Optional JP4,1 pack,Pololu 1901,https://www.pololu.com/product/1901,Use one insulated two-position housing per board in place of the JP4 shunt.
+Optional JP4,1 pack,Pololu 1840,https://www.pololu.com/product/1840,Two leads per panel switch. Use one female crimp per lead and trim to length at the switch. Insulate lugs and restrain leads.
+Optional DIN,2,QILIPSU QL-413118PTH,https://qilipsu.com/product-237.html,One per installed carrier. Check 410 × 310 × 180 mm shell and 268 × 367 mm mounting panel.
+Optional DIN,2,Winford DINR135-025,https://www.winford.com/products/dinr135.php,250 mm TH35 rail. Allow three M5 fixing sets per rail.
+Optional DIN,2,Winford DINP05-8060A-1,https://www.winford.com/products/dinp05-8060a.php,Plate with clips. Add optional M3 mounting hardware in the parts page.
+Alternate J14,2,JST XHP-6,https://www.digikey.com/en/products/detail/jst-sales-america-inc/XHP-6/1651016,J14 harness for an external controller only. Leave J11 empty.
+Alternate J14,12,JST ASXHSXH22K152,https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASXHSXH22K152/6684931,"Up to six leads per board, depending on configuration. Confirm the controller end, lead length and pinout first."

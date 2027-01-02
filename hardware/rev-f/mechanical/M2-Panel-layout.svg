@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 297 420">
+<title>Shop32 Rev F • QILIPSU QL-413118PTH • Backplate and cable layout</title>
+<desc>Full size A3 reference. Mount a 250 mm horizontal TH35 rail on the 268 by 367 mm panel and center the clip-on controller. PoE preferred. X9 is an optional isolated 5 V input.</desc>
+<rect x="0" y="0" width="297" height="420" fill="white" stroke="none" stroke-width="0.35" />
+<text x="14.5" y="11.8" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="6.4" font-weight="700" text-anchor="start" transform="rotate(0 14.5 11.8)">Shop32   /   QILIPSU QL-413118PTH</text>
+<text x="282.5" y="11.8" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.6" font-weight="700" text-anchor="end" transform="rotate(0 282.5 11.8)">REV F     /     M2-Q     /     1:1     /     mm</text>
+<text x="14.5" y="19" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.8" font-weight="400" text-anchor="start" transform="rotate(0 14.5 19)">410 × 310 × 180 enclosure     •     Included mounting panel, front view     •     Low-voltage controls only</text>
+<g transform="translate(14.5 25)">
+<rect x="0" y="0" width="268" height="367" fill="#FAFCFD" stroke="#132E43" stroke-width="0.35" />
+<rect x="1" y="1" width="17" height="16" fill="#E3E9ED" stroke="none" stroke-width="0.35" />
+<rect x="1" y="350" width="17" height="16" fill="#E3E9ED" stroke="none" stroke-width="0.35" />
+<rect x="250" y="1" width="17" height="16" fill="#E3E9ED" stroke="none" stroke-width="0.35" />
+<rect x="250" y="350" width="17" height="16" fill="#E3E9ED" stroke="none" stroke-width="0.35" />
+<text x="134" y="10" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="4.45" font-weight="700" text-anchor="middle" transform="rotate(0 134 10)">268 W  ×  367 H     /     Mounting panel</text>
+<text x="134" y="17" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 134 17)">Leave the corners clear for the panel fasteners.</text>
+<line x1="19" x2="19" y1="0" y2="108.85" stroke="#435F70" stroke-width="0.28"/>
+<line x1="16" x2="22" y1="0" y2="0" stroke="#435F70" stroke-width="0.28"/>
+<line x1="16" x2="22" y1="108.85" y2="108.85" stroke="#435F70" stroke-width="0.28"/>
+<text x="16" y="54.425" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="4.0" font-weight="700" text-anchor="middle" transform="rotate(-90 16 54.425)">108.9 mm above adapter</text>
+<line x1="19" x2="19" y1="261.25" y2="367" stroke="#435F70" stroke-width="0.28"/>
+<line x1="16" x2="22" y1="261.25" y2="261.25" stroke="#435F70" stroke-width="0.28"/>
+<line x1="16" x2="22" y1="367" y2="367" stroke="#435F70" stroke-width="0.28"/>
+<text x="16" y="314.125" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="4.0" font-weight="700" text-anchor="middle" transform="rotate(-90 16 314.125)">105.8 mm below adapter</text>
+<line x1="0" x2="9" y1="161" y2="161" stroke="#435F70" stroke-width="0.28"/>
+<line x1="9" x2="9" y1="159" y2="166" stroke="#435F70" stroke-width="0.28"/>
+<line x1="0" x2="0" y1="159" y2="166" stroke="#435F70" stroke-width="0.28"/>
+<text x="4.5" y="157" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.6" font-weight="700" text-anchor="middle" transform="rotate(0 4.5 157)">9</text>
+<line x1="259" x2="268" y1="161" y2="161" stroke="#435F70" stroke-width="0.28"/>
+<line x1="268" x2="268" y1="159" y2="166" stroke="#435F70" stroke-width="0.28"/>
+<line x1="259" x2="259" y1="159" y2="166" stroke="#435F70" stroke-width="0.28"/>
+<text x="263.5" y="157" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.6" font-weight="700" text-anchor="middle" transform="rotate(0 263.5 157)">9</text>
+<rect x="39.89" y="24" width="28" height="84.85" fill="#F0F6FD" stroke="#1F5AA0" stroke-width="0.35" stroke-dasharray="2.4 1.5"/>
+<rect x="81" y="24" width="136" height="84.85" fill="#EAF7F3" stroke="#006E65" stroke-width="0.35" stroke-dasharray="2.4 1.5"/>
+<text x="53.89" y="63.425" fill="#1F5AA0" font-family="Arial,Helvetica,sans-serif" font-size="4.35" font-weight="700" text-anchor="middle" transform="rotate(0 53.89 63.425)">USB-C</text>
+<text x="53.89" y="70.425" fill="#1F5AA0" font-family="Arial,Helvetica,sans-serif" font-size="3.38" font-weight="400" text-anchor="middle" transform="rotate(0 53.89 70.425)">S3 LAN</text>
+<text x="149" y="58.425" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="4.9" font-weight="700" text-anchor="middle" transform="rotate(0 149 58.425)">DIM PAIRS   /   17-32</text>
+<text x="149" y="67.425" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="4" font-weight="400" text-anchor="middle" transform="rotate(0 149 67.425)">Three cables for 17-28, plus one optional cable</text>
+<text x="149" y="75.425" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.8" font-weight="400" text-anchor="middle" transform="rotate(0 149 75.425)">Keep 29-32 spare for the first build.</text>
+<line x1="90" x2="90" y1="32" y2="100.85" stroke="#006E65" stroke-width="0.45"/>
+<line x1="90" x2="88" y1="32" y2="35.5" stroke="#006E65" stroke-width="0.45"/>
+<line x1="90" x2="92" y1="32" y2="35.5" stroke="#006E65" stroke-width="0.45"/>
+<line x1="208" x2="208" y1="32" y2="100.85" stroke="#006E65" stroke-width="0.45"/>
+<line x1="208" x2="206" y1="32" y2="35.5" stroke="#006E65" stroke-width="0.45"/>
+<line x1="208" x2="210" y1="32" y2="35.5" stroke="#006E65" stroke-width="0.45"/>
+<rect x="39.89" y="261.25" width="28" height="81.75" fill="#F0F6FD" stroke="#1F5AA0" stroke-width="0.35" stroke-dasharray="2.4 1.5"/>
+<rect x="81" y="261.25" width="136" height="81.75" fill="#EAF7F3" stroke="#006E65" stroke-width="0.35" stroke-dasharray="2.4 1.5"/>
+<text x="53.89" y="299.125" fill="#1F5AA0" font-family="Arial,Helvetica,sans-serif" font-size="4.35" font-weight="700" text-anchor="middle" transform="rotate(0 53.89 299.125)">P4 LAN</text>
+<text x="53.89" y="306.125" fill="#1F5AA0" font-family="Arial,Helvetica,sans-serif" font-size="3.38" font-weight="400" text-anchor="middle" transform="rotate(0 53.89 306.125)">P4 only</text>
+<text x="149" y="294.125" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="4.9" font-weight="700" text-anchor="middle" transform="rotate(0 149 294.125)">DIM PAIRS   /   01-16</text>
+<text x="149" y="303.125" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="4" font-weight="400" text-anchor="middle" transform="rotate(0 149 303.125)">Four cables with four pairs each</text>
+<text x="149" y="311.125" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.8" font-weight="400" text-anchor="middle" transform="rotate(0 149 311.125)">Keep the return for each fixture separate.</text>
+<line x1="90" x2="90" y1="269.25" y2="335.0" stroke="#006E65" stroke-width="0.45"/>
+<line x1="90" x2="88" y1="335.0" y2="331.5" stroke="#006E65" stroke-width="0.45"/>
+<line x1="90" x2="92" y1="335.0" y2="331.5" stroke="#006E65" stroke-width="0.45"/>
+<line x1="208" x2="208" y1="269.25" y2="335.0" stroke="#006E65" stroke-width="0.45"/>
+<line x1="208" x2="206" y1="335.0" y2="331.5" stroke="#006E65" stroke-width="0.45"/>
+<line x1="208" x2="210" y1="335.0" y2="331.5" stroke="#006E65" stroke-width="0.45"/>
+<text x="246" y="53" fill="#1F5AA0" font-family="Arial,Helvetica,sans-serif" font-size="4.1" font-weight="700" text-anchor="middle" transform="rotate(0 246 53)">X9 backup</text>
+<text x="246" y="62" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 62)">1   GND above</text>
+<text x="246" y="68" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 68)">2   +5 V below</text>
+<text x="246" y="74" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 74)">Keep mains</text>
+<text x="246" y="80" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 80)">outside this box.</text>
+<text x="246" y="292" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="4.0" font-weight="700" text-anchor="middle" transform="rotate(0 246 292)">Cable routing</text>
+<text x="246" y="301" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 301)">Secure jackets.</text>
+<text x="246" y="307" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 307)">Check wire bends</text>
+<text x="246" y="313" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 313)">and lid clearance</text>
+<text x="246" y="319" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.65" font-weight="400" text-anchor="middle" transform="rotate(0 246 319)">before cutting.</text>
+<g transform="translate(-4.115 21.575)">
+<rect x="13.115000000000009" y="144.425" width="250" height="35" fill="#E3E9ED" stroke="#3F5B6B" stroke-width="0.36"/>
+<text x="20.11500000000001" y="163.025" fill="#3F5B6B" font-family="Arial,Helvetica,sans-serif" font-size="3.2" text-anchor="middle" font-weight="700" transform="rotate(-90 20.11500000000001 163.025)">TH35</text>
+<text x="256.115" y="163.025" fill="#3F5B6B" font-family="Arial,Helvetica,sans-serif" font-size="3.2" text-anchor="middle" font-weight="700" transform="rotate(-90 256.115 163.025)">TH35</text>
+<rect x="36.515000000000015" y="87.275" width="203.2" height="152.4" fill="white" stroke="#132E43" stroke-width="0.46"/>
+<rect x="38.115000000000016" y="88.47500000000001" width="200" height="150" fill="#F9FBFB" stroke="#006E65" stroke-width="0.38"/>
+<circle cx="43.615000000000016" cy="93.97500000000001" r="1.6" stroke="#132E43" stroke-width="0.32" fill="white"/>
+<circle cx="232.615" cy="93.97500000000001" r="1.6" stroke="#132E43" stroke-width="0.32" fill="white"/>
+<circle cx="43.615000000000016" cy="232.975" r="1.6" stroke="#132E43" stroke-width="0.32" fill="white"/>
+<circle cx="232.615" cy="232.975" r="1.6" stroke="#132E43" stroke-width="0.32" fill="white"/>
+<rect x="86.87500000000001" y="88.47500000000001" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="102.11500000000001" y="93.67500000000001" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 102.11500000000001 93.67500000000001)">X8</text>
+<text x="102.11500000000001" y="98.075" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 102.11500000000001 98.075)">29–32  spare</text>
+<rect x="120.87500000000001" y="88.47500000000001" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="136.115" y="93.67500000000001" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 136.115 93.67500000000001)">X7</text>
+<text x="136.115" y="98.075" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 136.115 98.075)">25–28</text>
+<rect x="154.875" y="88.47500000000001" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="170.115" y="93.67500000000001" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 170.115 93.67500000000001)">X6</text>
+<text x="170.115" y="98.075" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 170.115 98.075)">21–24</text>
+<rect x="188.875" y="88.47500000000001" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="204.115" y="93.67500000000001" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 204.115 93.67500000000001)">X5</text>
+<text x="204.115" y="98.075" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 204.115 98.075)">17–20</text>
+<rect x="86.87500000000001" y="226.47500000000002" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="102.11500000000001" y="231.675" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 102.11500000000001 231.675)">X1</text>
+<text x="102.11500000000001" y="236.07500000000002" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 102.11500000000001 236.07500000000002)">01–04</text>
+<rect x="120.87500000000001" y="226.47500000000002" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="136.115" y="231.675" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 136.115 231.675)">X2</text>
+<text x="136.115" y="236.07500000000002" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 136.115 236.07500000000002)">05–08</text>
+<rect x="154.875" y="226.47500000000002" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="170.115" y="231.675" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 170.115 231.675)">X3</text>
+<text x="170.115" y="236.07500000000002" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 170.115 236.07500000000002)">09–12</text>
+<rect x="188.875" y="226.47500000000002" width="30.48" height="12" fill="#D5EFE8" stroke="#006E65" stroke-width="0.28"/>
+<text x="204.115" y="231.675" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 204.115 231.675)">X4</text>
+<text x="204.115" y="236.07500000000002" fill="#006E65" font-family="Arial,Helvetica,sans-serif" font-size="3.0" text-anchor="middle" font-weight="700" transform="rotate(0 204.115 236.07500000000002)">13–16</text>
+<rect x="46.30500000000002" y="95.47500000000001" width="23.4" height="136" fill="#EDF5FF" stroke="#1F5AA0" stroke-width="0.21" stroke-dasharray="2 1.5"/>
+<rect x="47.505" y="123.815" width="21" height="78" fill="#D9EAFE" stroke="#1F5AA0" stroke-width=".3"/>
+<rect x="47.505" y="108.615" width="21" height="72.8" fill="#FFE6CD" fill-opacity=".65" stroke="#A14116" stroke-dasharray="2 1" stroke-width=".48"/>
+<g font-family="Arial" font-weight="bold" text-anchor="middle" font-size="3.2">
+<text x="58" y="103.5" fill="#A14116">S3 LAN + USB</text>
+<text x="58" y="128.5" fill="#1F5AA0">P4 USB</text>
+<text x="58" y="153" fill="#132E43" transform="rotate(-90 58 153)">J11   /   FIT ONE</text>
+<text x="58" y="176" fill="#A14116">S3 ANT</text>
+<text x="58" y="209" fill="#1F5AA0">P4 LAN</text>
+<rect x="84" y="169" width="3.5" height="6" fill="#006E65"/>
+<text x="91" y="172" text-anchor="start" fill="#006E65">JP4   PANEL</text>
+<text x="91" y="177" text-anchor="start" fill="#006E65">DRY CONTACT</text>
+<text x="82" y="148" text-anchor="start" fill="#A14116">S3 dashed</text>
+<text x="82" y="154" text-anchor="start" fill="#1F5AA0">P4 solid</text>
+</g>
+<g id="Board_notes" transform="translate(153.115 163.47500000000002)">
+<text x="0" y="-49" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="4.3" text-anchor="middle" font-weight="700" transform="rotate(0 0 -49)">200 × 150 mm board   /   12 mm insulating standoffs</text>
+<rect x="-32" y="-37" width="64" height="32" fill="#E3E9ED" stroke="#3F5B6B" stroke-width="0.32"/>
+<text x="0" y="-22" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 0 -22)">PWM   /   BANK B</text>
+<text x="0" y="-15" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.45" text-anchor="middle" font-weight="400" transform="rotate(0 0 -15)">PCA9685    0x41</text>
+<rect x="-32" y="5" width="64" height="32" fill="#E3E9ED" stroke="#3F5B6B" stroke-width="0.32"/>
+<text x="0" y="20" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.8" text-anchor="middle" font-weight="700" transform="rotate(0 0 20)">PWM   /   BANK A</text>
+<text x="0" y="27" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.45" text-anchor="middle" font-weight="400" transform="rotate(0 0 27)">PCA9685    0x40</text>
+<line x1="-60" y1="-1.5500000000000114" x2="60" y2="-1.5500000000000114" stroke="#91A6B1" stroke-width="0.32" stroke-dasharray="4 1.8"/>
+<text x="0" y="49" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="4.05" text-anchor="middle" font-weight="700" transform="rotate(0 0 49)">250 × 35 × 7.5 mm rail behind plate</text>
+<text x="0" y="56" fill="#3F5B6B" font-family="Arial,Helvetica,sans-serif" font-size="3.7" text-anchor="middle" font-weight="400" transform="rotate(0 0 56)">Rail centerline 183.5 mm below panel top.</text>
+</g>
+</g>
+<rect x="34.4" y="124.05" width="7.3" height="7.81" fill="#FFEBCF" stroke="#A14116" stroke-width="0.35" />
+<line x1="2" x2="38.71" y1="126.05" y2="126.05" stroke="#A14116" stroke-width="0.52"/>
+<circle cx="38.71" cy="126.05" r="1.1" fill="#A14116"/>
+<line x1="2" x2="38.71" y1="129.86" y2="129.86" stroke="#A14116" stroke-width="0.52"/>
+<circle cx="38.71" cy="129.86" r="1.1" fill="#A14116"/>
+<text x="18.5" y="121" fill="#A14116" font-family="Arial,Helvetica,sans-serif" font-size="3.7" font-weight="700" text-anchor="middle" transform="rotate(0 18.5 121)">1  GND</text>
+<text x="18.5" y="137" fill="#A14116" font-family="Arial,Helvetica,sans-serif" font-size="3.7" font-weight="700" text-anchor="middle" transform="rotate(0 18.5 137)">2  +5 V</text>
+<text x="18.5" y="144" fill="#A14116" font-family="Arial,Helvetica,sans-serif" font-size="4.2" font-weight="700" text-anchor="middle" transform="rotate(0 18.5 144)">X9</text>
+<text x="134" y="353" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.92" font-weight="700" text-anchor="middle" transform="rotate(0 134 353)">Winford DINP05-8060A-1 on DINR135-025   /   Center the plate and rail horizontally.</text>
+<text x="134" y="360" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.6" font-weight="400" text-anchor="middle" transform="rotate(0 134 360)">Transfer rail slots from the part. Check fastener clearance and free movement of both clips.</text>
+</g>
+<text x="14.5" y="400" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.9" font-weight="700" text-anchor="start" transform="rotate(0 14.5 400)">Fit check only   /   Transfer holes from the actual parts. Use drawing M1 for the adapter.</text>
+<text x="14.5" y="409" fill="#435F70" font-family="Arial,Helvetica,sans-serif" font-size="3.55" font-weight="700" text-anchor="start" transform="rotate(0 14.5 409)">A3 portrait    /    Print at actual size    /    Verify the scale</text>
+<line x1="182.5" x2="282.5" y1="409" y2="409" stroke="#435F70" stroke-width="0.28"/>
+<line x1="182.5" x2="182.5" y1="407" y2="411" stroke="#435F70" stroke-width="0.28"/>
+<line x1="192.5" x2="192.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="202.5" x2="202.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="212.5" x2="212.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="222.5" x2="222.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="232.5" x2="232.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="242.5" x2="242.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="252.5" x2="252.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="262.5" x2="262.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="272.5" x2="272.5" y1="408" y2="410" stroke="#435F70" stroke-width="0.28"/>
+<line x1="282.5" x2="282.5" y1="407" y2="411" stroke="#435F70" stroke-width="0.28"/>
+<text x="232.5" y="406.2" fill="#132E43" font-family="Arial,Helvetica,sans-serif" font-size="3.15" font-weight="700" text-anchor="middle" transform="rotate(0 232.5 406.2)">100 mm</text>
+</svg>

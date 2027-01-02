@@ -1,5 +1,4 @@
-// REV E ON HOLD. Source for review only. Reset, timeout or OLED faults may darken all channels.
-// Shop32 Rev E serial bench test. Optical power loss may give full light.
+// Shop32 Rev F serial bench test. Optical power loss may give full light.
 // Connect host USB alone for commands. Never power USB and PoE together.
 #include <Arduino.h>
 #include <Wire.h>
@@ -10,15 +9,19 @@
 
 #if CONFIG_IDF_TARGET_ESP32S3
 constexpr int kSda = 18, kScl = 17, kRun = 16, kStatus = 15;
-constexpr const char *kTitle = "SHOP32 E  S3";
+constexpr const char *kTitle = "SHOP32 F  S3";
 #elif CONFIG_IDF_TARGET_ESP32P4
 constexpr int kSda = 23, kScl = 21, kRun = 22, kStatus = 26;
-constexpr const char *kTitle = "SHOP32 E  P4";
+constexpr const char *kTitle = "SHOP32 F  P4";
 #else
 #error "Select ESP32-S3 or ESP32-P4. Verify the module before flashing."
 #endif
 constexpr uint8_t kMode1 = 0x00, kMode2 = 0x01, kPre = 0xfe;
-constexpr uint8_t kPrescale = 4;
+// 25 MHz nominal -> 1017 Hz. Measure each module. Use 4 on a slow bank and retest.
+constexpr uint8_t kPrescale[2] = {5, 5};
+constexpr uint8_t kDisabledHigh = 0x05;  // MODE2 OUTDRV=1, OUTNE=01
+constexpr uint32_t kTimeoutMs = 120000;
+const char *stopReason = "Boot";
 constexpr uint8_t kFirst = 0x40, kLast = 0x41;
 bool armed = false, busOK = false;
 bool ethernet = false;
@@ -40,6 +43,7 @@ uint32_t lastCommand = 0, lastPoll = 0;
 void disarm(const char *reason) {
   digitalWrite(kRun, LOW);  // Release NMOS. Carrier pull-up drives OE high.
   armed = false;
+  stopReason = reason;
   Serial.printf("DISARMED  %s\n", reason);
 }
 
@@ -63,8 +67,8 @@ bool matches(uint8_t addr, uint8_t reg, const uint8_t *data, size_t count) {
 }
 
 bool bankOK(uint8_t addr) {
-  const uint8_t modes[] = {0x20, 0x04}; // Auto-increment, non-inverted, OE high forces low.
-  return matches(addr, kMode1, modes, 2) && matches(addr, kPre, &kPrescale, 1);
+  const uint8_t modes[] = {0x20, kDisabledHigh}; // AI, non-inverted, OE high drives HIGH.
+  return matches(addr, kMode1, modes, 2) && matches(addr, kPre, &kPrescale[addr - kFirst], 1);
 }
 
 bool drive(uint8_t addr, unsigned index, unsigned ticks) {
@@ -76,11 +80,10 @@ bool drive(uint8_t addr, unsigned index, unsigned ticks) {
 }
 
 bool initializeBank(uint8_t addr) {
-  const uint8_t sleepAI = 0x30, wakeAI = 0x20, mode2 = 0x04;
-  if (!writeBytes(addr, kMode2, &mode2, 1) ||
-      !writeBytes(addr, kMode1, &sleepAI, 1)) return false;
+  const uint8_t sleepAI = 0x30, wakeAI = 0x20;
+  if (!writeBytes(addr, kMode1, &sleepAI, 1)) return false;
   delay(2);
-  if (!writeBytes(addr, kPre, &kPrescale, 1) || !writeBytes(addr, kMode1, &wakeAI, 1))
+  if (!writeBytes(addr, kPre, &kPrescale[addr - kFirst], 1) || !writeBytes(addr, kMode1, &wakeAI, 1))
     return false;
   delay(2); // >500 us oscillator startup. Overwrite old settings instead of replaying them.
   for (unsigned i = 0; i < 16; ++i)
@@ -91,14 +94,29 @@ bool initializeBank(uint8_t addr) {
 bool prepare() {
   digitalWrite(kRun, LOW);
   armed = false;
-  return busOK && initializeBank(kFirst) && initializeBank(kLast)
+  if (!busOK) return false;
+  // Set both disabled levels first, even if one bank is missing.
+  // Power-on defaults drive LOW until MODE2 is configured.
+  bool ready = true;
+  for (uint8_t addr = kFirst; addr <= kLast; ++addr) {
+    if (!writeBytes(addr, kMode2, &kDisabledHigh, 1) ||
+        !matches(addr, kMode2, &kDisabledHigh, 1)) ready = false;
+  }
+  return ready && initializeBank(kFirst) && initializeBank(kLast)
                && bankOK(kFirst) && bankOK(kLast);
 }
 
 void command(const char *line) {
   if (!strcmp(line, "status")) {
     networkStatus();
-    Serial.printf("%s  %s  RUN %s\n", kTitle, netInfo, armed ? "HIGH" : "LOW");
+    Serial.printf("%s  %s  RUN %s  OLED %s\n", kTitle, netInfo, armed ? "HIGH" : "LOW",
+                  screen.available() ? "available" : "unavailable");
+    if (!armed) Serial.printf("Last stop: %s\n", stopReason);
+    else {
+      const uint32_t elapsed = millis() - lastCommand;
+      const uint32_t left = elapsed < kTimeoutMs ? kTimeoutMs - elapsed : 0;
+      Serial.printf("Idle timeout in %lu ms (RUN low, release expected)\n", (unsigned long)left);
+    }
   } else if (!strcmp(line, "stop")) {
     disarm("STOP");
   } else if (!strcmp(line, "arm")) {
@@ -116,6 +134,8 @@ void command(const char *line) {
     const unsigned ch = atoi(channel), raw = atoi(duty);
     if (ch < 1 || ch > 32 || raw > 4096) return disarm("Out of range");
     if (!armed) return disarm("Send arm first");
+    if (millis() - lastCommand >= kTimeoutMs) return disarm("120 s idle");
+    if (!bankOK(kFirst) || !bankOK(kLast)) return disarm("Bank check failed");
     if (!drive(kFirst + (ch - 1) / 16, (ch - 1) % 16, raw))
       return disarm("PWM write or readback failed");
     lastCommand = millis();
@@ -126,7 +146,7 @@ void command(const char *line) {
 void setup() {
   pinMode(kRun, OUTPUT);
   digitalWrite(kRun, LOW);
-  pinMode(kStatus, INPUT_PULLUP);  // External pull-up also fitted on Rev E.
+  pinMode(kStatus, INPUT_PULLUP);  // External pull-up also fitted on Rev F.
   Serial.begin(115200);
   busOK = Wire.begin(kSda, kScl, 100000);
   Wire.setTimeOut(25);
@@ -147,7 +167,7 @@ void loop() {
   static size_t n = 0;
   static bool discard = false;
   uint32_t now = millis();
-  if (armed && now - lastCommand >= 120000) disarm("Two minutes idle");
+  if (armed && now - lastCommand >= kTimeoutMs) disarm("120 s idle");
   if (armed && now - lastPoll >= 250) {
     lastPoll = now;
     if (!bankOK(kFirst) || !bankOK(kLast)) disarm("Bank check failed");
@@ -158,8 +178,9 @@ void loop() {
     networkStatus();
   }
   if (!screen.service(now, digitalRead(kStatus) == LOW, kTitle, netInfo, armed)) {
-    disarm("OLED transfer failed");
     screen.disable();
+    Serial.println("OLED unavailable. Check PCA bus separately.");
+    if (armed && (!bankOK(kFirst) || !bankOK(kLast))) disarm("Bank check failed");
   }
   int c = Serial.read();
   if (c < 0) { delay(1); return; }

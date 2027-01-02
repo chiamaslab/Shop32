@@ -1,0 +1,19 @@
+Source  Shop32-RevF-Generic-Bare-PCB.zip SHA-256 6c309d0084feb220d9eafdc3d0884c2484c0f76a2a9390399094d79fee9185b9
+PASS    Rev F protected supply, host, test points, PWM and 32 isolated two-wire channel pin sets.
+PASS    200 x 150 mm rectangular outline. Copper regions F/B = 0/1.
+PASS    498 X2 pad identities and 181 XML nets including unconnected header pins.
+PASS    Solder mask centering and nominal opening dimensions match pads on both sides.
+PASS    355 plated drills aligned on both layers, 12 unplated M3 mounting holes at expected centers.
+        Plated schedule 0.35 mm x 37, 0.80 mm x 128, 0.90 mm x 6, 0.95 mm x 6, 1.00 mm x 27, 1.04 mm x 82, 1.20 mm x 66, 1.35 mm x 3
+CHECK   GTS minimum via land and hole edge gaps to mask openings over 37 vias = 0.2000 mm and 0.4000 mm.
+CHECK   GBS minimum via land and hole edge gaps to mask openings over 37 vias = 1.2918 mm and 1.4918 mm.
+PASS    X9 upper pin 1 GND and lower pin 2 +5 V. Host pin 40 to F2 and pin 39 to VSYS.
+PASS    U1 and JP3 single rows at 2.54 mm, U1 drills 1.35 mm, U2 at 1.27 mm in two SOIC rows.
+PASS    All 66 terminal pads at 3.81 mm pitch, 1.20 mm drills in 2.00 mm pads.
+PASS    181 physical pad groups match schematic after drilling, no opens, shorts or detached islands.
+CHECK   Minimum projected field-to-logic copper separation across all layers = 6.0200 mm.
+CHECK   Minimum projected copper separation between distinct field channels = 1.8100 mm.
+        The field-to-logic separation does not apply between adjacent dimming pairs.
+Scope   Nominal geometry, 72 chords per quadrant, 0.001 mm drill coordinates.
+        This checks topology and projected spacing only. It does not establish
+        voltage ratings, physical fit, isolation safety, thermal or circuit operation.

@@ -1,0 +1,2 @@
+(sym_lib_table
+ (version 7)(lib (name "Shop32Parts")(type "KiCad")(uri "${KIPRJMOD}/Shop32Parts.kicad_sym")(options "")(descr "Shop32 prototype symbols")))

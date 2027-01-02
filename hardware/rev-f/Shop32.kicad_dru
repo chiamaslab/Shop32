@@ -1,0 +1,7 @@
+(version 1)
+(rule "Floating DIM pair to other field copper"
+  (condition "A.NetName == '/DIM*' && B.NetName == '/DIM*'")
+  (constraint clearance (min 0.65mm)))
+(rule "Optical barrier, layout target only"
+  (condition "A.NetName == '/DIM*' && B.NetName != '/DIM*' && B.NetName != ''")
+  (constraint clearance (min 6.00mm)))

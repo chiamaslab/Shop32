@@ -1,0 +1,15 @@
+Shop32 Rev F / Arduino CLI 1.6.1 / Arduino-ESP32 3.3.4
+Compile only. See README.md for build profiles and reproduction.
+S3
+Sketch uses 582107 bytes (44%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 27072 bytes (8%) of dynamic memory, leaving 300608 bytes for local variables. Maximum is 327680 bytes.
+P4 (CONFIG_ESP32P4_REV_MAX_FULL=199, excludes v3.x)
+Sketch uses 581894 bytes (44%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 27748 bytes (8%) of dynamic memory, leaving 299932 bytes for local variables. Maximum is 327680 bytes.
+Both builds completed. Compiler warnings came from framework headers.
+
+Desktop tests only. No hardware or network access.
+SHOP32 F  S3 / OLED / 32 channels x 17 duties, setup, input, faults, timeout, link and display / PASS
+SHOP32 F  S3 / no OLED / 32 channels x 17 duties, setup, input, faults, timeout, link and display / PASS
+SHOP32 F  P4 / OLED / 32 channels x 17 duties, setup, input, faults, timeout, link and display / PASS
+SHOP32 F  P4 / no OLED / 32 channels x 17 duties, setup, input, faults, timeout, link and display / PASS

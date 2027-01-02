@@ -1,0 +1,4 @@
+Backlog0 I2CDriver1 0; I2CDriver2 0; I2CDriver5 0; I2CDriver9 0; I2CDriver14 0; I2CDriver15 0; I2CDriver35 0; I2CDriver45 0; I2CDriver47 0; I2CDriver55 0; I2CDriver63 0; I2CDriver64 0; I2CDriver72 0; I2CDriver88 0; Restart 1
+Backlog0 Template {"NAME":"Shop32-F-S3","GPIO":[0,0,0,0,0,0,0,0,0,5536,5600,704,672,736,5568,0,0,608,640,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"FLAG":0,"BASE":1}; Module 0; Restart 1
+Backlog0 EthType 8; Ethernet 1; Restart 1
+Status 0

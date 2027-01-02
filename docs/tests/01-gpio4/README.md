@@ -43,3 +43,5 @@ The 2 kHz point is a diagnostic on the ESP32. The stock PCA9685 does not reach 2
 This measurement covers GPIO4 only. It does not establish the optocoupler’s release time, the cable’s effect, the light’s dimming threshold or the suitability of Rev E for fabrication. Next comes the isolated battery-load comparison on short and long pairs. Keep a grounded scope away from a fixture’s DIM pair. [Rigol probe grounding](https://intsso.rigol.com/Public/Uploads/uploadfile/files/ftp/DS/%E6%89%8B%E5%86%8C/DS1000Z/EN/DS1000Z_UserGuide_EN.pdf#page=4)
 
 The original 1,000 Hz and 43–100% slider range were restored. All four controller outputs were off and the saved scope settings matched after the test.
+
+The text metadata checksums in the original Rigol PNG files were invalid. This copy corrects those checksums for compatibility with strict PNG readers. The instrument metadata, compressed pixels and measurements are unchanged.

@@ -1,0 +1,62 @@
+PASS board, pin, bus and conflict guards
+Shop32 F: STOP Both banks awake OLED true
+PASS esp32s3 cold load, MODE2 before wake, wait, both modes read back, no RUN pulse or PWM writes
+PASS esp32s3 32 channels x 17 duties, MODE2, prescales, endpoint flags and arm
+Shop32 F: STOP, 120 s idle
+PASS esp32s3 OLED 8 pages, IPv4, offline Wi-Fi, 15 s sleep, re-press, bench timeout
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+Shop32 F: OLED unavailable OLED write failed
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+PASS esp32s3 STOP, malformed input, absent bank, corrupt read, NACK, mode and prescale changes
+PASS esp32s3 OLED NACK keeps RUN and level, later PWM fault drops RUN
+Shop32 F: STOP Check PCA modes 0x40 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+PASS esp32s3 both banks failed, each absent, MODE2 NACK, wake NACK, exception and read mismatch, healthy peer, manual recovery
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: OLED unavailable OLED write failed
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+Shop32 F: OLED unavailable OLED write failed
+Shop32 F: STOP Both banks awake OLED false
+PASS esp32s3 startup bank or OLED failure, simultaneous fault, timeout before next tick
+Shop32 F: STOP Both banks awake OLED true
+PASS esp32p4 cold load, MODE2 before wake, wait, both modes read back, no RUN pulse or PWM writes
+PASS esp32p4 32 channels x 17 duties, MODE2, prescales, endpoint flags and arm
+Shop32 F: STOP, 120 s idle
+PASS esp32p4 OLED 8 pages, IPv4, offline Wi-Fi, 15 s sleep, re-press, bench timeout
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+Shop32 F: OLED unavailable OLED write failed
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+PASS esp32p4 STOP, malformed input, absent bank, corrupt read, NACK, mode and prescale changes
+PASS esp32p4 OLED NACK keeps RUN and level, later PWM fault drops RUN
+Shop32 F: STOP Check PCA modes 0x40 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+Shop32 F: STOP Check PCA modes 0x41 OLED true
+PASS esp32p4 both banks failed, each absent, MODE2 NACK, wake NACK, exception and read mismatch, healthy peer, manual recovery
+Shop32 F: STOP Check PCA modes 0x40 OLED true
+Shop32 F: OLED unavailable OLED write failed
+Shop32 F: STOP shop32 PWM mode, prescale or bus fault
+Shop32 F: OLED unavailable OLED write failed
+Shop32 F: STOP Both banks awake OLED false
+PASS esp32p4 startup bank or OLED failure, simultaneous fault, timeout before next tick
+Shop32 F: STOP Both banks awake OLED false
+PASS no OLED, restart disarm
+PASS Shop32 host simulation

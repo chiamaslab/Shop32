@@ -1,6 +1,5 @@
-# REV E ON HOLD. Source for review only. Reset, timeout or OLED faults may darken all channels.
-# Shop32 Rev E | Tasmota Berry bench extension
-# Only for the specified narrow J11 modules with the Rev E pin map.
+# Shop32 Rev F | Tasmota Berry bench extension
+# Only for the specified narrow J11 modules with the Rev F pin map.
 # Prototype. No automatic arm on boot. A hardware override can release
 # all DIM pairs independently. RUN low does not isolate fixture power.
 import gpio
@@ -9,7 +8,7 @@ import string
 
 class Shop32
   var io, run_pin, key_pin, armed, until_idle, check_at
-  var oled, awake, pressed, sleep_at
+  var oled, awake, pressed, sleep_at, prescale, stop_reason
 
   def init()
     if global.contains("shop32_instance")
@@ -23,7 +22,7 @@ class Shop32
       raise "shop32", "Set RUN and display key to None in the template"
     end
     gpio.pin_mode(self.run_pin, gpio.OUTPUT)
-    self.stop()
+    self.stop("Boot")
     gpio.pin_mode(self.key_pin, gpio.INPUT_PULLUP)
     self.pressed = gpio.digital_read(self.key_pin) == 0
     self.io = tasmota.wire1
@@ -38,11 +37,23 @@ class Shop32
         raise "shop32", "Disable conflicting I2CDriver" + str(id) + " first"
       end
     end
+    # 25 MHz nominal -> 1017 Hz. Measure A and B. Use 4 on a slow bank and retest.
+    self.prescale = [5,5]
+    try
+      self.disabled_high(true)
+      self.stop_reason = "Both banks awake"
+    except .. as e,m
+      self.stop(str(m))
+    end
     self.awake = false
-    self.oled = self.io.detect(0x3C)
-    if self.oled
-      # Typical 128x64 SSD1306 module with internal charge pump, page mode.
-      self.send(0, bytes("AED580A83FD300408D142002A1C8DA12817FD9F1DB40A4A62E"))
+    try
+      self.oled = self.io.detect(0x3C)
+      if self.oled
+        # Typical 128x64 SSD1306 module with internal charge pump, page mode.
+        self.send(0, bytes("AED580A83FD300408D142002A1C8DA12817FD9F1DB40A4A62E"))
+      end
+    except .. as e,m
+      self.display_failed(m)
     end
     tasmota.add_cmd("ShopArm", / c,i,p,j -> self.command(c,p))
     tasmota.add_cmd("ShopSet", / c,i,p,j -> self.command(c,p))
@@ -50,23 +61,53 @@ class Shop32
     tasmota.add_cmd("ShopStatus", / c,i,p,j -> self.command(c,p))
     tasmota.add_driver(self)
     global.shop32_instance = self
-    print("Shop32 E: STOP, OLED",self.oled)
+    print("Shop32 F: STOP",self.stop_reason,"OLED",self.oled)
   end
 
-  def stop()
+  def stop(reason)
     gpio.digital_write(self.run_pin, 0)
     self.armed = false
+    self.stop_reason = reason
   end
 
   def save_before_restart()
-    self.stop()
-    if self.awake self.send(0, bytes("AE")) end
+    self.stop("Restart")
+    try
+      if self.awake self.send(0, bytes("AE")) end
+    except .. as e,m
+      self.display_failed(m)
+    end
+  end
+
+  # RUN low. MODE2 OUTDRV=1 and OUTNE=01 drive HIGH with OE high.
+  # POR defaults are asleep with outputs LOW. On load wake each bank
+  # without arming. On arm, the prescale sequence below handles wake-up.
+  def disabled_high(wake)
+    var failed = ""
+    for a : 0x40..0x41
+      var ok = false
+      try
+        ok = self.io.write(a,1,0x05,1) && self.io.read(a,1,1) == 0x05
+        if ok && wake
+          ok = self.io.write(a,0,0x20,1)  # AI on, SLEEP off, ALLCALL off
+          if ok
+            tasmota.delay_microseconds(1000)  # NXP specifies up to 500 us
+            ok = self.io.read(a,0,2) == 0x2005
+          end
+        end
+      except ..
+        ok = false
+      end
+      # A faulty bank must not prevent the other bank's wake attempt.
+      if !ok failed += (a == 0x40 ? " 0x40" : " 0x41") end
+    end
+    if failed != "" raise "shop32", "Check PCA modes" + failed end
   end
 
   def verify()
     for a : 0x40..0x41
-      if self.io.read(a,0,2) != 0x2004 || self.io.read(a,0xFE,1) != 4
-        raise "shop32", "PWM mode, oscillator or bus fault"
+      if self.io.read(a,0,2) != 0x2005 || self.io.read(a,0xFE,1) != self.prescale[a-0x40]
+        raise "shop32", "PWM mode, prescale or bus fault"
       end
     end
   end
@@ -85,11 +126,11 @@ class Shop32
   end
 
   def arm()
-    self.stop()
+    self.stop("Arming")
+    self.disabled_high(false)
     for a : 0x40..0x41
-      # RUN low. OUTDRV, OCH=0, OUTNE=00. Sleep and set prescale.
-      if !self.io.write(a,1,4,1) || !self.io.write(a,0,0x30,1) ||
-         !self.io.write(a,0xFE,4,1) || !self.io.write(a,0,0x20,1)
+      if !self.io.write(a,0,0x30,1) || !self.io.write(a,0xFE,self.prescale[a-0x40],1) ||
+         !self.io.write(a,0,0x20,1)
         raise "shop32", "Cannot initialize both banks"
       end
       tasmota.delay_microseconds(1000)
@@ -113,11 +154,15 @@ class Shop32
 
   def command(c,p)
     try
+      if self.armed && tasmota.time_reached(self.until_idle)
+        self.stop("120 s idle")
+        if c == "ShopSet" raise "shop32", "120 s idle. Use ShopArm ARM" end
+      end
       if c == "ShopArm"
         if p != "ARM" raise "shop32", "Use ShopArm ARM" end
         self.arm()
       elif c == "ShopSet"
-        if !self.armed || tasmota.time_reached(self.until_idle)
+        if !self.armed
           raise "shop32", "Use ShopArm ARM first"
         end
         var parts = string.split(p,",")
@@ -129,15 +174,21 @@ class Shop32
         self.level(ch,raw)
         self.until_idle = tasmota.millis(120000)
       elif c == "ShopStop"
-        self.stop()
+        self.stop("Manual")
       end
-      var state = self.armed ? "RUN" : "STOP"
+      var state = self.armed ? "RUN" : "STOP " + self.stop_reason
       var screen = self.oled ? (self.awake ? "ON" : "ASLEEP") : "UNAVAILABLE"
       tasmota.resp_cmnd_str(state + " OLED " + screen)
     except .. as e,m
-      self.stop()
+      self.stop(str(m))
       tasmota.resp_cmnd_str("STOP " + str(m))
     end
+  end
+
+  def display_failed(message)
+    self.oled = false
+    self.awake = false
+    print("Shop32 F: OLED unavailable",message)
   end
 
   # An ACK on the optional display is checked independently of the PWM banks.
@@ -146,8 +197,6 @@ class Shop32
     self.io._write(prefix)
     self.io._write(data)
     if self.io._end_transmission() != 0
-      self.oled = false
-      self.awake = false
       raise "shop32", "OLED write failed"
     end
   end
@@ -214,17 +263,30 @@ class Shop32
     try
       if self.armed
         if tasmota.time_reached(self.until_idle)
-          self.stop()
-          print("Shop32 E: STOP, bench inactivity timeout")
+          self.stop("120 s idle")
+          print("Shop32 F: STOP, 120 s idle")
         elif tasmota.time_reached(self.check_at)
           self.verify()
           self.check_at = tasmota.millis(300)
         end
       end
+    except .. as e,m
+      self.stop(str(m))
+      print("Shop32 F: STOP",e,m)
+    end
+    try
       self.display_tick()
     except .. as e,m
-      self.stop()
-      print("Shop32 E: STOP",e,m)
+      self.display_failed(m)
+      # An OLED-only fault is nonfatal. A shared bus fault still drops RUN.
+      if self.armed
+        try
+          self.verify()
+        except .. as err,msg
+          self.stop(str(msg))
+          print("Shop32 F: STOP",err,msg)
+        end
+      end
     end
   end
 end

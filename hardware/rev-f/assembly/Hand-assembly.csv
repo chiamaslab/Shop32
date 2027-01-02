@@ -1,0 +1,32 @@
+Step,Technology,Reference(s),Qty per carrier,Qty for two,Manufacturer,Proposed part,Specification,Assembly check
+1,SMD,F1,1,2,Littelfuse,1812L110/16DR,"16 V PPTC, 1.10 A hold at 20 C, 1812","Nonpolar. Check thermal derating, trip behavior and loaded voltage drop."
+1,SMD,F2,1,2,Littelfuse,1812L075/24DR,24 V 0.75 A hold at 20 C PPTC 1812,J11 pin 40 branch. Check hot derating. Does not protect host.
+1,SMD,C4,1,2,Samsung,CL21A106KPFNNWE,10 uF X5R 10 V 0805,U1 input. Check effective capacitance at 5 V.
+1,SMD,"C5, C6",2,4,Samsung,CL21B104KBCNNNC,100 nF X7R 50 V 0805,"U2 bypass. C5 host, C6 local."
+1,SMD,"R37, R38",2,4,Yageo,RC0805FR-074K7L,4.7 kohm 1% 0805,"Host pull-ups for SDA and SCL, respectively."
+1,SMD,U2,1,2,Texas Instruments,TCA9517DR,I2C repeater SOIC-8,Non-A variant. Pin 1 local VCCA. Pin 8 host VCCB. Confirm host low-level margin.
+1,Through-hole,U1,1,2,Microchip,MCP1826S-3302E/AB,3.3 V 1 A TO-220-3,"1 VIN, 2 GND plus tab, 3 OUT. Insulate tab from other parts. Verify 1.35 mm hole fit."
+1,Through-hole,JP3,1,2,Samtec,TSW-103-07-T-S,3 positions 2.54 mm straight through-hole header,"One shunt required. 1-2 host VBUS, 2-3 X9. Power off first."
+1,SMD,D33,1,2,STMicroelectronics,STPS2L25U,Schottky 25 V 2 A SMB,Cathode band down at K (pad 1 to JP1.1 and JP3.3). X9 protection.
+1,SMD,C3,1,2,Samsung,CL21A106KPFNNWE,10 uF X5R 10 V 0805,VSYS. Same as C4.
+1,Through-hole,X9,1,2,Phoenix Contact,1727010,"MKDS 1/ 2-3,81 screw, 2 positions, 3.81 mm pitch","Left edge. Upper 1 GND, lower 2 positive 5 V DC. 1.20 mm plated holes."
+1,SMD,R33,1,2,Yageo,RC0805FR-071KL,"1 kohm, 1%, 0805",Shared OE pull-up
+1,SMD,R34,1,2,Yageo,RC0805FR-072K2L,"2.2 kohm, 1%, 0805",RUN pull-down
+1,SMD,C1,1,2,Samsung,CL21A475KPFNNNE,4.7 uF X5R 10 V 0805,U1 output. Verify effective capacitance including attached modules.
+1,SMD,C2,1,2,Samsung,CL21B104KBCNNNC,"100 nF, X7R, 50 V, 0805",Nonpolar ceramic
+1,SMD,Q1,1,2,Alpha & Omega Semiconductor,AO3400A,"N-channel MOSFET, SOT-23","1 gate, 2 source, 3 drain"
+2,SMD,"R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32",32,64,Yageo,RC0805FR-07110RL,"110 ohm, 1%, 0805",110 ohms per channel. Requires the 220 ohm module series resistors for 330 ohms total.
+2,SMD,"D1, D2, D3, D4, D5, D6, D7, D8, D9, D10, D11, D12, D13, D14, D15, D16, D17, D18, D19, D20, D21, D22, D23, D24, D25, D26, D27, D28, D29, D30, D31, D32",32,64,Nexperia,"PESD12VS1UA,115","12 V unidirectional TVS, SOD-323",First test uses D1 only in this group. Cathode band to pad 1 / DIM+. Validate recovery time with part fitted.
+3,Through-hole,"OC1, OC2, OC3, OC4, OC5, OC6, OC7, OC8, OC9, OC10, OC11, OC12, OC13, OC14, OC15, OC16, OC17, OC18, OC19, OC20, OC21, OC22, OC23, OC24, OC25, OC26, OC27, OC28, OC29, OC30, OC31, OC32",32,64,Renesas,PS2501-1-L-A,"Rank L, 200-400% at 5mA and 5V, DIP4",Pin 1 at square pad. Rank L is the pilot part. Validate dimming on the longest installed pair before loading OC2–OC32.
+4,Through-hole,J11,2,4,Samtec,SSW-120-01-G-S,"1x20 female, 2.54 pitch, 8.51 mm high","Two sockets per carrier. X8–X5 at top. Pin 40 VBUS upper right. S3 RJ45 and USB both up. Narrow P4 USB up and RJ45 down. Verify header face, VBUS, VSYS and GND before insertion."
+4,Through-hole,"J1, J2, J3, J4, J5, J6, J7, J8",8,16,Samtec,ESQ-104-12-T-S,"Elevated 1x4 female, 2.54 pitch, 11.05 mm high",Yellow rows only. Verify 3.68 to 6.35 mm insertion with 15 mm spacers.
+4,Through-hole,"J12, J13",2,4,Samtec,TSW-105-07-T-S,"1x5 male vertical, 2.54 pitch",Use with 5-wire control ribbons only. Leave J9 and J10 empty.
+5,Through-hole,"X1, X2, X3, X4, X5, X6, X7, X8",8,16,Phoenix Contact,1727078,"MKDS 1/ 8-3,81 screw, 8 positions",First test uses X1 only in this group. 3.81 mm pitch. 1.20 mm plated holes. Wire entry faces out. Check the actual pins.
+1,Through-hole,"JP1, JP2, JP4",3,6,Samtec,TSW-102-07-T-S,2 positions 2.54 mm straight through-hole header,"JP1, JP2 open for J11 PoE or USB. JP4 shunt for normal use or connect an isolated closed-in-normal contact."
+1,Through-hole,SW1,1,2,C&K / Littelfuse,JS202011CQN,"DPDT vertical slide, 0.3 A at 6 V DC","Unpowered, meter for normal 1–2 and 6–5 closed. Label that position. Full opens both feeds."
+1,SMD,R35,1,2,Yageo,RC0805FR-0710KL,10 kohm 1% 0805,"Status pull-up on GPIO, 3.3 V only."
+1,SMD,R36,1,2,Yageo,RC0805FR-071KL,1 kohm 1% 0805,Status button series resistor. Same part as R33.
+1,Through-hole,SW2,1,2,Omron,B3F-1002-G,"6 x 6 mm, 4.3 mm, 1.76 N, gold contacts","Check the two horizontal common rows before assembly. Press connects rows. Active low, 1 mm drilled holes."
+4,Through-hole,J14,1,2,JST,B6B-XH-A(LF)(SN),"Keyed JST XH vertical 6 positions, 2.50 mm","Pin 1 left, marked slotted wall toward JP2. Check mating sequence. Keep empty with J11 host."
+4,Through-hole,J15,1,2,Samtec,SSW-104-01-T-S,OLED socket 2.54 mm single row 4 positions,"Pin 1 GND, 2 3V3, 3 SCL, 4 SDA. Verify actual OLED. Socket optional without display."
+Omit,Through-hole,"J9, J10",0,0,Samtec,ESQ-105-12-T-S,"Elevated 1x5 female, 2.54 pitch, 11.05 mm high",Leave J9 and J10 empty with stock modules. Alternative only.
